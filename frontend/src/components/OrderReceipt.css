@@ -1,0 +1,261 @@
+.receipt-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.receipt-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.receipt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.receipt-header h2 {
+  margin: 0;
+  color: #1f2937;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-btn:hover {
+  color: #374151;
+}
+
+.receipt-body {
+  padding: 1.5rem;
+}
+
+.receipt-company {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.receipt-company h3 {
+  margin: 0 0 0.5rem 0;
+  color: #2563eb;
+  font-size: 1.5rem;
+}
+
+.receipt-company p {
+  margin: 0.25rem 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.receipt-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 1rem 0;
+}
+
+.receipt-info .info-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.customer-info h4,
+.order-items h4 {
+  margin: 0 0 1rem 0;
+  color: #374151;
+  font-size: 1.1rem;
+}
+
+.customer-info p {
+  margin: 0.25rem 0;
+}
+
+.address {
+  font-style: italic;
+  color: #6b7280;
+}
+
+.item-row {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed #e5e7eb;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.item-name {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.item-duration {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-left: 0.5rem;
+}
+
+.item-details {
+  display: flex;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.item-subtotal {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.total-section {
+  margin: 1rem 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+}
+
+.total-amount {
+  color: #059669;
+  font-size: 1.4rem;
+}
+
+.status-section {
+  text-align: center;
+}
+
+.status-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.status-badge.pending { background: #fef3c7; color: #d97706; }
+.status-badge.processing { background: #dbeafe; color: #1d4ed8; }
+.status-badge.washing { background: #ede9fe; color: #7c3aed; }
+.status-badge.drying { background: #cffafe; color: #0e7490; }
+.status-badge.ready { background: #d1fae5; color: #047857; }
+.status-badge.completed { background: #dcfce7; color: #166534; }
+
+.tracking-info {
+  background: #f0f9ff;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #bae6fd;
+}
+
+.tracking-info p {
+  margin: 0.5rem 0;
+}
+
+.receipt-footer {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.receipt-footer p {
+  margin: 0.5rem 0;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-top: 2px solid #e5e7eb;
+  flex-wrap: wrap;
+}
+
+.receipt-actions .btn {
+  flex: 1;
+  min-width: 120px;
+}
+
+/* Print Styles */
+@media print {
+  .receipt-modal {
+    position: static;
+    background: white;
+    padding: 0;
+  }
+  
+  .receipt-content {
+    max-width: none;
+    max-height: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  
+  .receipt-header,
+  .receipt-actions {
+    display: none;
+  }
+  
+  .receipt-body {
+    padding: 0;
+  }
+  
+  #receipt-print {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .receipt-content {
+    margin: 0;
+    border-radius: 0;
+    max-height: 100vh;
+  }
+  
+  .receipt-actions {
+    flex-direction: column;
+  }
+  
+  .receipt-actions .btn {
+    width: 100%;
+  }
+}
